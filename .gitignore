@@ -1,0 +1,34 @@
+# Secrets
+.env
+.streamlit/secrets.toml
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Local data (GTFS zips, samples) — large and re-downloadable
+data/
+
+# Spark
+checkpoints/
+spark-warehouse/
+metastore_db/
+derby.log
+
+# Terraform (state can contain secrets)
+infra/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+
+# dbt
+dbt/target/
+dbt/dbt_packages/
+dbt/logs/
+
+# macOS
+.DS_Store
+
+# Editor
+.vscode/
