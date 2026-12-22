@@ -35,7 +35,7 @@ services:
       REDPANDA_ADMINAPI_ENABLED: "true"
       REDPANDA_ADMINAPI_URLS: http://redpanda:9644
     ports:
-      - "8080:8080"     # Web UI at http://localhost:8080
+      - "8088:8080"     # Web UI at http://localhost:8080
     depends_on:
       redpanda:
         condition: service_healthy
