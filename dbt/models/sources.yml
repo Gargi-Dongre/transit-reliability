@@ -1,0 +1,13 @@
+version: 2
+
+sources:
+  - name: lake
+    database: awsdatacatalog
+    schema: transit_reliability
+    tables:
+      - name: gold_arrivals
+      - name: gold_bunching
+      - name: gold_trip_status
+      - name: gold_collection_windows
+      - name: gtfs_routes
+      - name: gtfs_stops

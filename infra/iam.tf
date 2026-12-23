@@ -39,6 +39,10 @@ data "aws_iam_policy_document" "pipeline" {
       "glue:UpdatePartition",
       "glue:DeletePartition",
       "glue:BatchDeletePartition",
+      "glue:BatchDeleteTable",
+      "glue:GetTableVersion",
+      "glue:DeleteTableVersion",
+      "glue:BatchDeleteTableVersion",
     ]
     resources = [
       "arn:aws:glue:${var.region}:${local.account_id}:catalog",

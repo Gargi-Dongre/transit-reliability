@@ -1,0 +1,14 @@
+transit_reliability:
+  target: dev
+  outputs:
+    dev:
+      type: athena
+      database: awsdatacatalog
+      schema: transit_reliability
+      region_name: "{{ env_var('AWS_REGION', 'us-east-2') }}"
+      aws_profile_name: "{{ env_var('AWS_PROFILE', 'transit-pipeline') }}"
+      work_group: transit-reliability
+      s3_staging_dir: "s3://{{ env_var('LAKE_BUCKET') }}/athena-results/"
+      s3_data_dir: "s3://{{ env_var('LAKE_BUCKET') }}/dbt/"
+      s3_data_naming: schema_table_unique
+      threads: 2

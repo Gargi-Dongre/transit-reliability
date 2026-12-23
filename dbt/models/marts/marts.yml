@@ -1,0 +1,25 @@
+version: 2
+
+models:
+  - name: mart_daily_route_reliability
+    description: "Per service date and bus route: ghost rate, cancellations, delay, on-time rate, bunching."
+    columns:
+      - name: service_date
+        data_tests: [not_null]
+      - name: route_id
+        data_tests: [not_null]
+  - name: mart_worst_routes
+    description: "Whole-period route rankings (routes with >= 500 observed arrivals)."
+    columns:
+      - name: route_id
+        data_tests: [not_null, unique]
+  - name: mart_ghost_rate_by_hour
+    description: "Silent ghost rate by scheduled start hour (America/New_York)."
+    columns:
+      - name: start_hour_local
+        data_tests: [not_null, unique]
+  - name: mart_bunching_hotspots
+    description: "Stops with the highest share of bunched consecutive arrivals (>= 20 headway pairs)."
+    columns:
+      - name: stop_id
+        data_tests: [not_null]
