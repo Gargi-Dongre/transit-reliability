@@ -10,7 +10,7 @@ RETENTION_BYTES=$((1024 * 1024 * 1024))      # 1 GiB per partition
 # Fail loudly on typos instead of silently creating new topics
 $RPK cluster config set auto_create_topics_enabled false
 
-for topic in vehicles.raw predictions.raw; do
+for topic in vehicles.raw predictions.raw vehicles.replay predictions.replay; do
   if $RPK topic describe "$topic" > /dev/null 2>&1; then
     echo "Topic $topic already exists, skipping"
   else
