@@ -23,3 +23,13 @@ models:
     columns:
       - name: stop_id
         data_tests: [not_null]
+  - name: mart_route_equity
+    description: "Route reliability joined to the median ACS household income of tracts its stops sit in."
+    columns:
+      - name: route_id
+        data_tests: [not_null, unique]
+  - name: mart_equity_by_quartile
+    description: "Volume-weighted reliability by route income quartile (1 = lowest income)."
+    columns:
+      - name: income_quartile
+        data_tests: [not_null, unique]

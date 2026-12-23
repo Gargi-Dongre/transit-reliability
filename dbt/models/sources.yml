@@ -11,3 +11,5 @@ sources:
       - name: gold_collection_windows
       - name: gtfs_routes
       - name: gtfs_stops
+      - name: equity_route_income
+      - name: equity_stop_tracts
