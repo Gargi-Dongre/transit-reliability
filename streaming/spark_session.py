@@ -30,6 +30,8 @@ def get_spark(app_name):
         .master("local[3]")
         .config("spark.driver.memory", "2g")
         .config("spark.sql.shuffle.partitions", "4")
+        .config("spark.sql.streaming.stateStore.providerClass",
+                "org.apache.spark.sql.execution.streaming.state.RocksDBStateStoreProvider")
         .config("spark.sql.session.timeZone", "UTC")
         .config("spark.jars.packages", PACKAGES)
         .config("spark.sql.extensions",

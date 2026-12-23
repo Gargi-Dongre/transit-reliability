@@ -6,9 +6,7 @@ BRONZE = table("bronze_events")
 CHECKPOINT = "checkpoints/bronze_events"
 
 
-def main():
-    spark = get_spark("bronze_ingest")
-
+def start_bronze(spark):
     spark.sql(f"""
         CREATE TABLE IF NOT EXISTS {BRONZE} (
             topic            STRING,
@@ -21,10 +19,7 @@ def main():
         )
         USING iceberg
         PARTITIONED BY (topic, days(kafka_timestamp))
-        TBLPROPERTIES (
-            'format-version' = '2',
-            'write.parquet.compression-codec' = 'zstd'
-        )
+        TBLPROPERTIES ('format-version' = '2', 'write.parquet.compression-codec' = 'zstd')
     """)
 
     raw = (
@@ -46,16 +41,16 @@ def main():
         F.current_timestamp().alias("ingested_at"),
     )
 
-    query = (
+    return (
         bronze.writeStream.format("iceberg")
+        .queryName("bronze_events")
         .outputMode("append")
         .trigger(processingTime="1 minute")
         .option("checkpointLocation", CHECKPOINT)
         .option("fanout-enabled", "true")
         .toTable(BRONZE)
     )
-    query.awaitTermination()
 
 
 if __name__ == "__main__":
-    main()
+    start_bronze(get_spark("bronze_ingest")).awaitTermination()
