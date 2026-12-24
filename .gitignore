@@ -9,6 +9,7 @@ __pycache__/
 
 # Local data (GTFS zips, samples) — large and re-downloadable
 data/
+!dashboard/data/
 
 # Spark
 checkpoints/

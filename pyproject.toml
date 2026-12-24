@@ -12,4 +12,5 @@ dependencies = [
     "pyspark==4.0.1",
     "python-dotenv>=1.2.4",
     "requests>=2.34.2",
+    "streamlit>=1.69.0",
 ]
